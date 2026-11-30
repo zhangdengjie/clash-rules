@@ -1,0 +1,8 @@
+proxy-providers:
+  FeiniaoYun:
+    type: http
+    url: https://sadvac.908970.xyz/api/v1/client/subscribe?token=97d6d41bdc126c7d14c39558ee2a5b3c&flag=meta&name=%E9%A3%9E%E9%B8%9F%E4%BA%91
+
+  V2Free:
+    type: http
+    url: https://raw.githubusercontent.com/zhangdengjie/clash-rules/refs/heads/main/v2free.yaml
