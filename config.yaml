@@ -35,7 +35,7 @@ tun:
 dns:
   enable: true
   ipv6: false
-  listen: 127.0.0.1:53
+  listen: 0.0.0.0:1053
   fake-ip-filter-mode: blacklist
   respect-rules: true
   enhanced-mode: fake-ip
