@@ -58,6 +58,14 @@ function main(config) {
     // "(?i).*chrome.*",
     // "(?i).*cursor.*",
   ];
+  
+  // 直连：精确域名匹配
+  // DOMAIN 完全匹配，不包含子域名
+  const directDomains = [
+    "dl.google.com",
+    // "aistudio.google.com",
+    // "generativelanguage.googleapis.com",
+  ];
 
   // 美国：精确域名匹配
   // DOMAIN 完全匹配，不包含子域名
@@ -72,6 +80,7 @@ function main(config) {
   const usDomainRegex = [
     "(?i).*gemini.*",
     "(?i).*antigravity.*",
+    "(?i).*google.*",
     // "(?i).*youtube.*",
   ];
 
@@ -481,6 +490,8 @@ function main(config) {
     // 0. 最高优先级：自定义地区分流
     // --------------------------------------------------------
 
+    ...mapRules("DOMAIN", directDomains, "DIRECT"),
+    
     // 新加坡：精确进程
     ...mapRules(
       "PROCESS-NAME",
