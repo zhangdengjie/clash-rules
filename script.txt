@@ -41,6 +41,15 @@ function main(config) {
     // "Telegram",
   ];
 
+  // 新加坡：精确域名匹配
+  // DOMAIN 完全匹配，不包含子域名
+  const singaporeDomains = [
+    "opencode.ai",
+    // "aistudio.google.com",
+    // "generativelanguage.googleapis.com",
+  ];
+  
+
   // 美国：精确进程名称
   const usProcesses = [
     "com.google.android.apps.bard",
@@ -496,6 +505,13 @@ function main(config) {
     ...mapRules(
       "PROCESS-NAME",
       singaporeProcesses,
+      "新加坡节点"
+    ),
+
+    // 新加坡：精确域名
+    ...mapRules(
+      "DOMAIN",
+      singaporeDomains,
       "新加坡节点"
     ),
 
