@@ -44,7 +44,7 @@ function main(config) {
   // 新加坡：精确域名匹配
   // DOMAIN 完全匹配，不包含子域名
   const singaporeDomains = [
-    "opencode.ai",
+    // "opencode.ai",
     // "aistudio.google.com",
     // "generativelanguage.googleapis.com",
   ];
@@ -79,6 +79,7 @@ function main(config) {
   // 美国：精确域名匹配
   // DOMAIN 完全匹配，不包含子域名
   const usDomains = [
+    "opencode.ai",
     // "gemini.google.com",
     // "aistudio.google.com",
     // "generativelanguage.googleapis.com",
