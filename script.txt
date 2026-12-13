@@ -214,6 +214,12 @@ function main(config) {
     ProxyGFWlist: mrs("ProxyGFWlist", "domain"),
     ChinaDomain: list("ChinaDomain"),
     ChinaCompanyIp: list("ChinaCompanyIp"),
+    // 中国大陆 IP（MetaCubeX，每日更新）：不依赖客户端 GeoIP 库，FlClash 等 Geo 资源下载失败时仍能直连
+    CNIP: {
+      ...base, behavior: "ipcidr", format: "mrs",
+      url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/cn.mrs",
+      path: "./ruleset/metacubex/geoip_cn.mrs",
+    },
 
     customrule: {
       ...base, behavior: "classical",
@@ -268,11 +274,14 @@ function main(config) {
       "trustd", "apsd", "v2ray", "Surge%203", "ss-local", "privoxy", "trojan", "trojan-go", "naive",
       "WeChat", "Thunder", "DownloadService", "qBittorrent", "Transmission", "fdm", "aria2c",
       "Folx", "NetTransport", "uTorrent", "WebTorrent", "抖音 Helper",
+      // Android 包名
+      "com.tencent.mm", "tv.danmaku.bili",
     ], "DIRECT"),
     "RULE-SET,customrule,DIRECT",
     "RULE-SET,Apple,DIRECT",
     "RULE-SET,NetEaseMusic,DIRECT",
     "GEOIP,LAN,DIRECT,no-resolve",
+    "RULE-SET,CNIP,DIRECT,no-resolve",
     "GEOIP,CN,DIRECT,no-resolve",
 
     // 4. AI
@@ -299,6 +308,7 @@ function main(config) {
     "GEOSITE,CN,DIRECT",
     "GEOSITE,geolocation-!cn,PROXY_COMMON",
     "RULE-SET,ChinaCompanyIp,DIRECT",
+    "RULE-SET,CNIP,DIRECT",
     "GEOIP,CN,DIRECT",
     "MATCH,PROXY_COMMON",
   ];
