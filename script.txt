@@ -67,7 +67,7 @@ function main(config) {
   const AI_FILTER = region("JP", "KR", "SG", "US");
   const EXCLUDE_FILTER =
     "(?i)(CJP|学术|不保证可用|到期|剩余|流量|测试|官网|更新|(?:0?\\.\\d+|0)\\s*[x倍]|(?:5|10)\\.?0?\\s*[x倍])";
-  const TEST_URL = "https://www.gstatic.com/generate_204";
+  const TEST_URL = "https://www.google.com/generate_204";
 
   // ==========================================================
   // 2. 基础参数 / TUN / DNS
