@@ -138,10 +138,12 @@ function main(config) {
   });
 
   // ==========================================================
-  // 3. 节点 & Provider
+  // 3. 节点 & Provider（从源头剔除屏蔽节点，避免连测速都消耗倍率流量）
   // ==========================================================
 
-  const proxies = config.proxies || [];
+  // JS RegExp 不支持 (?i)，去掉前缀后用 "i" 标志
+  const excludeRe = new RegExp(EXCLUDE_FILTER.replace(/^\(\?i\)/, ""), "i");
+  const proxies = (config.proxies || []).filter(p => p && !excludeRe.test(p.name));
   const names = new Set(proxies.map(p => p.name));
   config.proxies = [...proxies, ...extraProxies.filter(p => !names.has(p.name))];
 
@@ -154,6 +156,8 @@ function main(config) {
         path: `./providers/${name.replace(/[^\w-]/g, "_").toLowerCase()}.yaml`,
         "health-check": { enable: true, url: TEST_URL, interval: 300, timeout: 5000, lazy: true },
         ...p,
+        filter: COMMON_REGION_FILTER,
+        "exclude-filter": EXCLUDE_FILTER,
       }])
   );
 
