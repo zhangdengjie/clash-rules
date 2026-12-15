@@ -60,13 +60,16 @@ function main(config) {
     KR: "韩国|\\bKR\\b|Korea|Seoul|🇰🇷",
     SG: "新加坡|狮城|\\bSG\\b|Singapore|🇸🇬",
     US: "美国|\\bUS\\b|USA|United ?States|🇺🇸",
+    TW: "台湾|台灣|台北|\\bTW\\b|Taiwan|Taipei",
   };
   const region = (...keys) => `(?i)(${keys.map(k => REGION[k]).join("|")})`;
 
-  const COMMON_FILTER = region("HK", "JP", "KR", "SG", "US");
-  const AI_FILTER = region("JP", "KR", "SG", "US");
+  const COMMON_FILTER = region("HK", "TW", "JP", "KR", "SG", "US");
+  const AI_FILTER = region("JP", "TW", "KR", "SG", "US");
+  // const EXCLUDE_FILTER =
+  //   "(?i)(CJP|学术|不保证可用|到期|剩余|流量|测试|官网|更新|(?:0?\\.\\d+|0)\\s*[x倍]|(?:5|10)\\.?0?\\s*[x倍])";
   const EXCLUDE_FILTER =
-    "(?i)(CJP|学术|不保证可用|到期|剩余|流量|测试|官网|更新|(?:0?\\.\\d+|0)\\s*[x倍]|(?:5|10)\\.?0?\\s*[x倍])";
+      "(?i)(CJP|学术|不保证可用|到期|剩余|流量|测试|官网|更新|(?:5|10)\\.?0?\\s*[x倍])";
   const TEST_URL = "https://www.google.com/generate_204";
 
   // ==========================================================
