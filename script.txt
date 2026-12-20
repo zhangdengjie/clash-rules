@@ -155,7 +155,7 @@ function main(config) {
         path: `./providers/${name.replace(/[^\w-]/g, "_").toLowerCase()}.yaml`,
         "health-check": { enable: true, url: TEST_URL, interval: 300, timeout: 5000, lazy: true },
         ...p,
-        filter: COMMON_REGION_FILTER,
+        filter: COMMON_FILTER,
         "exclude-filter": EXCLUDE_FILTER,
       }])
   );
@@ -166,7 +166,7 @@ function main(config) {
 
   const pick = (name, type, filter, extra = {}) => ({
     name, type, "include-all": true, filter, "exclude-filter": EXCLUDE_FILTER,
-    ...(type === "select" ? {} : { url: TEST_URL, interval: 300, "max-failed-times": 10 }),
+    ...(type === "select" ? {} : { url: TEST_URL, interval: 300, "max-failed-times": 3 }),
     ...extra,
   });
 
@@ -253,6 +253,7 @@ function main(config) {
   config.rules = [
     // 0. 局域网 & 广告白名单（防误杀）
     "RULE-SET,LocalAreaNetwork,DIRECT",
+    "AND,((NETWORK,UDP),(DST-PORT,443)),REJECT", // Mihomo 的逻辑规则，只匹配 UDP 且目标端口 443 的流量，不影响 TCP 443；浏览器和应用会回退到 HTTP/2 over TCP
     "RULE-SET,UnBan,DIRECT",
 
     // 1. 广告拦截（最高优先级）
@@ -270,10 +271,10 @@ function main(config) {
     ...map("DOMAIN", directDomains, "DIRECT"),
     ...map("PROCESS-NAME", sgProcesses, "新加坡节点"),
     ...map("DOMAIN", sgDomains, "新加坡节点"),
-    ...map("PROCESS-NAME", usProcesses, "美国节点"),
-    ...map("PROCESS-NAME-REGEX", usProcessRegex, "美国节点"),
-    ...map("DOMAIN", usDomains, "美国节点"),
-    ...map("DOMAIN-KEYWORD", usKeywords, "美国节点"),
+    ...map("PROCESS-NAME", usProcesses, "PROXY_AI"),
+    ...map("PROCESS-NAME-REGEX", usProcessRegex, "PROXY_AI"),
+    ...map("DOMAIN", usDomains, "PROXY_AI"),
+    ...map("DOMAIN-KEYWORD", usKeywords, "PROXY_AI"),
 
     // 3. DIRECT（国内域名与全量国内 IP 优先直连）
     ...map("DOMAIN-SUFFIX", ["cn", "xixi2022.cc", "lanhuapp.com", "163.com", "126.net", "chat.bilibili.com", "sense-u.com"], "DIRECT"),
