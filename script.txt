@@ -171,8 +171,8 @@ function main(config) {
   });
 
   config["proxy-groups"] = [
-    { name: "PROXY_COMMON", type: "select", proxies: ["手动选择", "美国节点", "新加坡节点","日本节点", "韩国节点", "CJP"] },
-    { name: "PROXY_AI", type: "select", proxies: ["手动选择", "美国节点", "新加坡节点","日本节点", "韩国节点", "CJP"] },
+    { name: "PROXY_COMMON", type: "select", proxies: ["手动选择", "美国节点", "新加坡节点","日本节点", "韩国节点"] },
+    { name: "PROXY_AI", type: "select", proxies: ["手动选择", "美国节点", "新加坡节点","日本节点", "韩国节点"] },
     pick("SERVER", "fallback", COMMON_FILTER),
     pick("手动选择", "select", COMMON_FILTER),
     pick("美国节点", "url-test", region("US"), { tolerance: 100 }),
