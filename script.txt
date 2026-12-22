@@ -34,7 +34,7 @@ function main(config) {
   // ----------------------------------------------------------
 
   // 直连：DOMAIN 完全匹配
-  const directDomains = ["dl.google.com", "safebrowsing.googleapis.com"];
+  const directDomains = ["dl.google.com", "opencode.ai", "safebrowsing.googleapis.com"];
 
   // 新加坡
   const sgProcesses = [];
@@ -46,7 +46,7 @@ function main(config) {
     "com.google.android.googlequicksearchbox",
   ];
   const usProcessRegex = ["(?i).*antigravity.*", "(?i).*devin.*"];
-  const usDomains = ["opencode.ai"];
+  const usDomains = [];
   // DOMAIN-KEYWORD：域名包含即匹配
   const usKeywords = ["gemini", "antigravity", "google"];
 
